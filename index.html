@@ -1,626 +1,928 @@
-```html
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Leather & Loom — Premium jacket manufacturer and exporter for international brands, wholesalers and retailers.">
-<title>Leather & Loom | Luxury Jacket Manufacturing & Export</title>
+<meta name="description" content="Leather & Loom - Premium jackets for international buyers. $30 per jacket. Wholesale and custom inquiries welcome.">
+<title>Leather & Loom | Premium Jackets</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#080808;color:#f5f2eb;font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#080808;
+color:#f5f5f5;
+line-height:1.6
+}
 a{text-decoration:none;color:inherit}
-button,input,select,textarea{font-family:inherit}
-.container{width:min(1180px,90%);margin:auto}
-.gold{color:#c9a24a}
-
-/* LOADER */
-.loader{position:fixed;inset:0;background:#080808;z-index:9999;display:flex;align-items:center;justify-content:center;transition:.7s}
-.loader.hide{opacity:0;visibility:hidden}
-.loader-logo{font-family:'Playfair Display',serif;font-size:34px;letter-spacing:5px;color:#c9a24a}
+.container{width:90%;max-width:1200px;margin:auto}
 
 /* NAV */
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(8,8,8,.75);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,162,74,.18)}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:3px;color:#c9a24a}
-.logo small{color:#eee;font-family:'DM Sans';font-size:9px;display:block;letter-spacing:4px;text-align:center;margin-top:-5px}
-.navlinks{display:flex;align-items:center;gap:27px}
-.navlinks a{font-size:11px;letter-spacing:1.5px;color:#bbb;transition:.3s}
-.navlinks a:hover{color:#c9a24a}
-.navquote{border:1px solid #c9a24a;padding:11px 17px;color:#c9a24a!important}
-.menu{display:none;font-size:27px;color:#c9a24a;cursor:pointer}
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:1000;
+background:rgba(8,8,8,.94);
+border-bottom:1px solid #292929;
+backdrop-filter:blur(12px)
+}
+.nav{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+.logo{
+font-family:Georgia,serif;
+font-size:24px;
+letter-spacing:2px;
+color:#d4af37
+}
+.logo span{color:#fff}
+.links{
+display:flex;
+gap:25px;
+align-items:center
+}
+.links a{
+font-size:12px;
+letter-spacing:1px;
+color:#ccc
+}
+.links a:hover{color:#d4af37}
+.nav-btn{
+border:1px solid #d4af37;
+padding:10px 16px;
+color:#d4af37!important
+}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,#050505 8%,rgba(5,5,5,.72) 48%,rgba(5,5,5,.28)),url('https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=2200&q=90') center/cover}
-.hero:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:130px;background:linear-gradient(transparent,#080808)}
-.hero-content{position:relative;z-index:2;padding-top:80px}
-.eyebrow{color:#c9a24a;letter-spacing:4px;font-size:10px;font-weight:700;margin-bottom:24px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(52px,7.5vw,96px);line-height:.98;font-weight:600;max-width:850px}
-.hero h1 em{font-style:normal;color:#c9a24a}
-.hero p{max-width:590px;color:#c4c4c4;font-size:17px;margin:28px 0 34px}
-.actions{display:flex;gap:13px;flex-wrap:wrap}
-.btn{border:1px solid #c9a24a;padding:14px 25px;font-size:11px;letter-spacing:2px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:.3s;cursor:pointer}
-.btn.gold{background:#c9a24a;color:#080808}
-.btn.gold:hover{background:#f1dfaa;border-color:#f1dfaa}
-.btn.dark{color:#eee}
-.btn.dark:hover{background:#c9a24a;color:#080808}
-.hero-meta{display:flex;gap:40px;margin-top:65px}
-.meta strong{display:block;color:#eee;font-family:'Playfair Display';font-size:22px}
-.meta span{font-size:9px;color:#777;letter-spacing:2px}
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+padding-top:80px;
+background:
+linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.48)),
+url("https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=2200&q=90")
+center/cover
+}
+.hero-content{max-width:760px}
+.label{
+font-size:11px;
+letter-spacing:3px;
+color:#d4af37;
+font-weight:bold;
+margin-bottom:18px
+}
+h1{
+font-family:Georgia,serif;
+font-size:clamp(48px,7vw,82px);
+line-height:1;
+margin-bottom:25px
+}
+.gold{color:#d4af37}
+.hero p{
+font-size:18px;
+color:#ccc;
+max-width:620px;
+margin-bottom:30px
+}
+.btn{
+display:inline-block;
+padding:14px 24px;
+border:1px solid #d4af37;
+font-size:12px;
+font-weight:bold;
+letter-spacing:1px;
+cursor:pointer;
+transition:.3s
+}
+.btn-gold{
+background:#d4af37;
+color:#080808
+}
+.btn-gold:hover{
+background:#fff;
+border-color:#fff
+}
+.btn-outline{
+color:#fff;
+margin-left:8px
+}
+.btn-outline:hover{
+background:#d4af37;
+color:#000
+}
 
-/* SECTION */
-section{padding:115px 0}
-.label{font-size:10px;color:#c9a24a;letter-spacing:4px;font-weight:700;margin-bottom:14px}
-.title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,65px);line-height:1.05;font-weight:600}
-.sub{color:#888;max-width:650px;margin-top:18px;font-size:14px}
+/* SECTIONS */
+section{padding:100px 0}
+.section-title{
+font-family:Georgia,serif;
+font-size:clamp(36px,5vw,60px);
+line-height:1.05;
+margin-bottom:18px
+}
+.section-text{
+color:#888;
+max-width:680px
+}
 
-/* MARQUEE */
-.marquee{border-top:1px solid #252525;border-bottom:1px solid #252525;overflow:hidden;background:#0b0b0b}
-.marquee-track{display:flex;width:max-content;animation:move 25s linear infinite;padding:18px 0}
-.marquee span{font-family:'Playfair Display';font-size:15px;color:#777;letter-spacing:2px;padding:0 30px}
-.marquee b{color:#c9a24a}
-@keyframes move{to{transform:translateX(-50%)}}
+/* PRODUCTS */
+.products-section{background:#101010}
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:45px
+}
+.product{
+background:#151515;
+border:1px solid #292929;
+overflow:hidden;
+transition:.3s
+}
+.product:hover{
+transform:translateY(-7px);
+border-color:#d4af37
+}
+.product-img{
+height:330px;
+background-size:cover;
+background-position:center
+}
+.img1{background-image:url("https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=90")}
+.img2{background-image:url("https://images.unsplash.com/photo-1520975958225-43c7c11e6f4b?auto=format&fit=crop&w=1000&q=90")}
+.img3{background-image:url("https://images.unsplash.com/photo-1548883354-94bcfe321cbb?auto=format&fit=crop&w=1000&q=90")}
+.img4{background-image:url("https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=90")}
+.img5{background-image:url("https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1000&q=90")}
+.img6{background-image:url("https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=90")}
+
+.product-info{padding:22px}
+.product-info h3{
+font-family:Georgia,serif;
+font-size:25px;
+margin-bottom:5px
+}
+.product-info p{
+font-size:13px;
+color:#888;
+margin-bottom:15px
+}
+.price{
+font-size:22px;
+color:#d4af37;
+font-weight:bold;
+margin-bottom:4px
+}
+.moq{
+font-size:11px;
+color:#777;
+margin-bottom:18px
+}
+.product-buttons{
+display:flex;
+gap:8px;
+flex-wrap:wrap
+}
+.small-btn{
+padding:10px 12px;
+border:1px solid #444;
+font-size:10px;
+cursor:pointer;
+background:#111;
+color:#fff
+}
+.small-btn:hover{
+border-color:#d4af37;
+color:#d4af37
+}
 
 /* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
-.about-img{height:620px;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=90') center/cover}
-.about-copy p{color:#999;margin:20px 0;font-size:14px}
-.signature{font-family:'Playfair Display';color:#c9a24a;font-size:24px;margin-top:35px}
-.about-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #292929;margin-top:35px;padding-top:25px;gap:20px}
-.about-stats strong{font-family:'Playfair Display';font-size:27px;display:block}
-.about-stats span{font-size:9px;color:#777;letter-spacing:1px}
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center
+}
+.about-img{
+height:560px;
+background:
+url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90")
+center/cover
+}
+.about p{
+color:#999;
+margin-bottom:18px
+}
 
-/* COLLECTION */
-.collection{background:#0d0d0d}
-.collection-head{display:flex;justify-content:space-between;align-items:end;gap:30px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
-.card{background:#121212;border:1px solid #242424;overflow:hidden;transition:.4s}
-.card:hover{transform:translateY(-8px);border-color:#c9a24a}
-.card-img{height:390px;position:relative;background-size:cover;background-position:center}
-.card-img:after{content:"VIEW";position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#c9a24a;letter-spacing:4px;font-size:10px;opacity:0;transition:.3s}
-.card:hover .card-img:after{opacity:1}
-.c1{background-image:url('https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=90')}
-.c2{background-image:url('https://images.unsplash.com/photo-1520975958225-43c7c11e6f4b?auto=format&fit=crop&w=1000&q=90')}
-.c3{background-image:url('https://images.unsplash.com/photo-1548883354-94bcfe321cbb?auto=format&fit=crop&w=1000&q=90')}
-.c4{background-image:url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=90')}
-.c5{background-image:url('https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1000&q=90')}
-.c6{background-image:url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=90')}
-.card-info{padding:22px}
-.card-info small{color:#c9a24a;letter-spacing:2px;font-size:9px}
-.card-info h3{font-family:'Playfair Display';font-size:25px;margin:6px 0}
-.card-info p{color:#777;font-size:12px;margin-bottom:15px}
-.card-link{color:#c9a24a;font-size:10px;letter-spacing:2px;font-weight:700}
+/* PAYMENT */
+.payment{
+background:#0e0e0e;
+text-align:center
+}
+.payment-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:45px
+}
+.pay-card{
+border:1px solid #292929;
+padding:35px 25px;
+background:#141414
+}
+.pay-icon{
+font-size:38px;
+margin-bottom:15px
+}
+.pay-card h3{
+font-family:Georgia,serif;
+font-size:23px;
+margin-bottom:10px
+}
+.pay-card p{
+color:#888;
+font-size:13px
+}
 
-/* FEATURE */
-.feature-section{position:relative;background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.58)),url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=2200&q=90') center/cover;background-attachment:fixed}
-.feature-content{max-width:720px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:35px 0}
-.feature{padding:19px;border:1px solid #333;background:rgba(0,0,0,.35)}
-.feature span{color:#c9a24a;margin-right:9px}
-
-/* PROCESS */
-.process{display:grid;grid-template-columns:repeat(5,1fr);margin-top:55px}
-.step{padding:28px 20px;border-top:1px solid #333;border-right:1px solid #222;min-height:210px}
-.step:last-child{border-right:0}
-.step-num{font-family:'Playfair Display';font-size:37px;color:#c9a24a}
-.step h3{font-size:12px;letter-spacing:1px;margin:22px 0 8px}
-.step p{font-size:11px;color:#777}
-
-/* GLOBAL */
-.global{text-align:center;background:#0d0d0d;position:relative;overflow:hidden}
-.globe{font-size:130px;font-family:'Playfair Display';color:#c9a24a;opacity:.75;margin:25px}
-.global .sub{margin:20px auto 30px}
-.countries{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.countries span{border:1px solid #333;padding:9px 16px;font-size:9px;color:#888;letter-spacing:2px}
-
-/* WHY */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:50px}
-.why{padding:32px;border:1px solid #252525;background:#0d0d0d;min-height:190px;transition:.3s}
-.why:hover{border-color:#c9a24a}
-.why-num{color:#c9a24a;font-size:11px;letter-spacing:2px}
-.why h3{font-family:'Playfair Display';font-size:23px;margin:18px 0 8px}
-.why p{font-size:12px;color:#777}
-
-/* QUOTE */
-.quote{background:#0d0d0d}
-.quote-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}
-.quote-left p{color:#888;font-size:14px;margin:20px 0}
-.contact-line{border-top:1px solid #292929;padding:17px 0}
-.contact-line span{display:block;color:#c9a24a;font-size:9px;letter-spacing:2px}
-.contact-line b{font-size:13px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.form input,.form select,.form textarea{background:#090909;color:#eee;border:1px solid #2d2d2d;padding:15px;outline:none;width:100%}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:#c9a24a}
-.form textarea{height:135px;resize:vertical}
+/* INQUIRY */
+.inquiry{
+background:#0b0b0b
+}
+.inquiry-grid{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:60px
+}
+.contact-info p{
+color:#888;
+margin:15px 0 25px
+}
+.contact-box{
+border-top:1px solid #292929;
+padding:17px 0
+}
+.contact-box span{
+display:block;
+font-size:10px;
+letter-spacing:2px;
+color:#d4af37
+}
+.contact-box strong{
+font-size:14px
+}
+form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+input,select,textarea{
+width:100%;
+padding:15px;
+background:#111;
+border:1px solid #333;
+color:#fff;
+outline:none
+}
+input:focus,select:focus,textarea:focus{
+border-color:#d4af37
+}
+textarea{
+height:150px;
+resize:vertical
+}
 .full{grid-column:1/-1}
-.form button{border:0;cursor:pointer}
+.submit{
+background:#d4af37;
+color:#000;
+border:0;
+padding:16px;
+font-weight:bold;
+cursor:pointer;
+grid-column:1/-1
+}
+.success{
+display:none;
+grid-column:1/-1;
+border:1px solid #d4af37;
+color:#d4af37;
+padding:15px;
+text-align:center
+}
+
+/* CRYPTO BOX */
+.crypto-box{
+margin-top:25px;
+padding:20px;
+border:1px solid #3a3a3a;
+background:#0b0b0b;
+text-align:left
+}
+.crypto-title{
+color:#d4af37;
+font-weight:bold;
+margin-bottom:8px
+}
+.wallet{
+word-break:break-all;
+font-family:monospace;
+font-size:12px;
+color:#ddd;
+background:#151515;
+padding:12px;
+margin:10px 0
+}
+.copy-btn{
+background:#d4af37;
+border:0;
+padding:10px 15px;
+cursor:pointer;
+font-weight:bold
+}
 
 /* FOOTER */
-footer{padding:65px 0 25px;background:#050505;border-top:1px solid #222}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:45px}
-.footer-brand p{color:#666;font-size:12px;max-width:350px;margin-top:18px}
-.footer h4{color:#c9a24a;font-size:9px;letter-spacing:3px;margin-bottom:18px}
-.footer a{display:block;color:#777;font-size:12px;margin-bottom:10px}
-.footer a:hover{color:#c9a24a}
-.copy{border-top:1px solid #1d1d1d;padding-top:20px;color:#555;font-size:10px;display:flex;justify-content:space-between}
-
-/* WHATSAPP */
-.whatsapp{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;color:white;z-index:1500;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 8px 30px #000;transition:.3s}
-.whatsapp:hover{transform:scale(1.1)}
+footer{
+background:#050505;
+border-top:1px solid #222;
+padding:55px 0 25px
+}
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:40px
+}
+.footer p{
+color:#666;
+font-size:13px;
+max-width:350px
+}
+.footer h4{
+color:#d4af37;
+font-size:11px;
+letter-spacing:2px;
+margin-bottom:15px
+}
+.footer a{
+display:block;
+color:#777;
+font-size:13px;
+margin-bottom:9px
+}
+.copyright{
+border-top:1px solid #222;
+margin-top:40px;
+padding-top:20px;
+color:#555;
+font-size:11px
+}
 
 /* MODAL */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-box{background:#111;border:1px solid #3b3b3b;width:min(850px,95%);max-height:90vh;overflow:auto;position:relative}
-.modal-img{height:430px;background-size:cover;background-position:center}
-.modal-content{padding:30px}
-.modal-content h2{font-family:'Playfair Display';font-size:35px}
-.modal-content p{color:#888;margin:12px 0 25px}
-.close{position:absolute;right:15px;top:12px;background:rgba(0,0,0,.7);border:1px solid #555;color:white;width:38px;height:38px;cursor:pointer;font-size:20px;z-index:5}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:3000;
+background:rgba(0,0,0,.86);
+align-items:center;
+justify-content:center;
+padding:20px
+}
+.modal.active{display:flex}
+.modal-box{
+background:#111;
+border:1px solid #444;
+width:min(520px,95%);
+padding:30px;
+position:relative
+}
+.close{
+position:absolute;
+right:15px;
+top:10px;
+background:none;
+border:0;
+color:#fff;
+font-size:28px;
+cursor:pointer
+}
+.modal-box h2{
+font-family:Georgia,serif;
+font-size:34px;
+margin-bottom:10px
+}
+.modal-box p{
+color:#888;
+font-size:13px;
+margin-bottom:20px
+}
+.modal-price{
+color:#d4af37;
+font-size:27px;
+font-weight:bold;
+margin-bottom:20px
+}
 
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
-.reveal.visible{opacity:1;transform:none}
+/* FLOAT */
+.float{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:1500;
+width:56px;
+height:56px;
+border-radius:50%;
+background:#25d366;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+box-shadow:0 5px 25px #000
+}
 
 /* MOBILE */
 @media(max-width:900px){
-.navlinks{display:none;position:absolute;top:82px;left:0;width:100%;background:#080808;padding:25px;flex-direction:column;border-bottom:1px solid #333}
-.navlinks.open{display:flex}
-.menu{display:block}
-.about-grid,.quote-grid{grid-template-columns:1fr}
-.about-img{height:480px}
-.products{grid-template-columns:1fr 1fr}
-.process{grid-template-columns:1fr 1fr}
-.step{border-bottom:1px solid #222}
-.why-grid{grid-template-columns:1fr 1fr}
-.footer-grid{grid-template-columns:1fr 1fr}
-.collection-head{display:block}
+.links{
+display:none;
+position:absolute;
+top:76px;
+left:0;
+right:0;
+background:#080808;
+padding:25px;
+flex-direction:column
+}
+.links.open{display:flex}
+.products,.payment-grid{
+grid-template-columns:1fr 1fr
+}
+.about-grid,.inquiry-grid{
+grid-template-columns:1fr
+}
 }
 @media(max-width:600px){
-section{padding:80px 0}
-.hero h1{font-size:49px}
-.hero-meta{gap:18px;flex-wrap:wrap}
-.products,.process,.why-grid,.features,.footer-grid{grid-template-columns:1fr}
-.card-img{height:420px}
-.form{grid-template-columns:1fr}
+.products,.payment-grid{
+grid-template-columns:1fr
+}
+.hero h1{font-size:48px}
+.about-img{height:400px}
+form{grid-template-columns:1fr}
 .full{grid-column:auto}
-.form button{grid-column:auto}
-.copy{display:block}
-.copy span{display:block;margin-bottom:8px}
-.about-stats{grid-template-columns:1fr 1fr}
-.modal-img{height:300px}
+.submit{grid-column:auto}
+.footer-grid{
+grid-template-columns:1fr
+}
+.btn-outline{
+margin-left:0;
+margin-top:8px
+}
 }
 </style>
 </head>
 
 <body>
 
-<div class="loader" id="loader">
-<div class="loader-logo">LEATHER & LOOM</div>
+<!-- NAVIGATION -->
+<nav>
+<div class="container nav">
+<a href="#home" class="logo">LEATHER <span>&</span> LOOM</a>
+
+<div class="links" id="links">
+<a href="#home">HOME</a>
+<a href="#products">PRODUCTS</a>
+<a href="#about">ABOUT</a>
+<a href="#payment">PAYMENT</a>
+<a href="#contact">CONTACT</a>
+<a href="#contact" class="nav-btn">REQUEST QUOTE</a>
 </div>
 
-<header class="navbar">
-<div class="container nav">
-<a href="#home" class="logo">LEATHER & LOOM<small>GLOBAL MANUFACTURING</small></a>
-
-<nav class="navlinks" id="navlinks">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#collection">COLLECTION</a>
-<a href="#custom">CUSTOM</a>
-<a href="#export">EXPORT</a>
-<a href="#contact">CONTACT</a>
-<a href="#contact" class="navquote">REQUEST A QUOTE</a>
+<div onclick="toggleMenu()" style="font-size:25px;color:#d4af37;cursor:pointer;display:none" id="menu">☰</div>
+</div>
 </nav>
 
-<div class="menu" onclick="menu()">☰</div>
-</div>
-</header>
-
-<main>
-
+<!-- HERO -->
 <section class="hero" id="home">
-<div class="container hero-content reveal">
-
-<div class="eyebrow">PREMIUM JACKET MANUFACTURING · INTERNATIONAL EXPORT</div>
+<div class="container hero-content">
+<div class="label">PREMIUM JACKET MANUFACTURING & EXPORT</div>
 
 <h1>
-CRAFTED TO <em>LEAD.</em><br>
-BUILT FOR <em>THE WORLD.</em>
+PREMIUM JACKETS.<br>
+<span class="gold">JUST $30.</span>
 </h1>
 
 <p>
-Leather & Loom creates premium jackets for wholesalers, retailers,
-fashion labels, distributors and international businesses seeking
-quality-focused manufacturing.
+Discover premium jacket styles from Leather & Loom.
+Wholesale buyers, retailers, distributors and fashion brands are welcome.
 </p>
 
-<div class="actions">
-<a href="#contact" class="btn gold">REQUEST A QUOTE</a>
-<a href="#collection" class="btn dark">EXPLORE COLLECTION</a>
-</div>
-
-<div class="hero-meta">
-<div class="meta"><strong>B2B</strong><span>FOCUSED</span></div>
-<div class="meta"><strong>CUSTOM</strong><span>PRODUCTION</span></div>
-<div class="meta"><strong>GLOBAL</strong><span>BUYERS</span></div>
-</div>
-
+<a href="#products" class="btn btn-gold">SHOP COLLECTION</a>
+<a href="#contact" class="btn btn-outline">BUSINESS INQUIRY</a>
 </div>
 </section>
 
-<div class="marquee">
-<div class="marquee-track">
-<span>LEATHER JACKETS <b>✦</b></span>
-<span>MOTORCYCLE JACKETS <b>✦</b></span>
-<span>PRIVATE LABEL <b>✦</b></span>
-<span>WHOLESALE <b>✦</b></span>
-<span>CUSTOM MANUFACTURING <b>✦</b></span>
-<span>GLOBAL EXPORT <b>✦</b></span>
-<span>LEATHER JACKETS <b>✦</b></span>
-<span>MOTORCYCLE JACKETS <b>✦</b></span>
-<span>PRIVATE LABEL <b>✦</b></span>
-</div>
-</div>
-
-<section id="about">
-<div class="container about-grid">
-
-<div class="about-img reveal"></div>
-
-<div class="about-copy reveal">
-<div class="label">THE HOUSE OF LEATHER & LOOM</div>
-<h2 class="title">WHERE CRAFT<br>MEETS <span class="gold">COMMERCE.</span></h2>
-
-<p>
-Leather & Loom is focused on manufacturing premium jackets for
-businesses that value design, quality and professional production.
-</p>
-
-<p>
-From timeless leather silhouettes to contemporary motorcycle and
-bomber styles, our approach combines product craftsmanship with
-the practical needs of international buyers.
-</p>
-
-<p>
-We welcome wholesale, custom manufacturing and private-label
-inquiries from businesses and fashion brands.
-</p>
-
-<div class="signature">Leather & Loom</div>
-
-<div class="about-stats">
-<div><strong>01</strong><span>QUALITY FOCUS</span></div>
-<div><strong>02</strong><span>CUSTOM OPTIONS</span></div>
-<div><strong>03</strong><span>B2B SERVICE</span></div>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="collection" id="collection">
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
 <div class="container">
 
-<div class="collection-head">
-<div>
-<div class="label">THE COLLECTION</div>
-<h2 class="title">SIGNATURE<br><span class="gold">JACKET SERIES.</span></h2>
-</div>
-<p class="sub">A selection of styles available for wholesale and custom discussion.</p>
-</div>
+<div class="label">OUR COLLECTION</div>
+<h2 class="section-title">PREMIUM JACKETS<br><span class="gold">FOR $30 EACH.</span></h2>
+
+<p class="section-text">
+Browse our jacket collection. Every listed jacket is priced at
+$30 USD. Contact us for wholesale and custom requirements.
+</p>
 
 <div class="products">
 
-<div class="card reveal">
-<div class="card-img c1" onclick="openProduct('Leather Jackets','c1')"></div>
-<div class="card-info">
-<small>01 · SIGNATURE</small>
-<h3>Leather Jackets</h3>
-<p>Premium silhouettes for fashion and everyday collections.</p>
-<a class="card-link" onclick="openProduct('Leather Jackets','c1')">VIEW COLLECTION →</a>
+<!-- PRODUCT 1 -->
+<div class="product">
+<div class="product-img img1"></div>
+<div class="product-info">
+<h3>Classic Leather Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Classic premium-inspired leather jacket for fashion collections.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Classic Leather Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Classic Leather Jacket">EMAIL INQUIRY</a>
 </div>
-</div>
-
-<div class="card reveal">
-<div class="card-img c2" onclick="openProduct('Motorcycle Jackets','c2')"></div>
-<div class="card-info">
-<small>02 · PERFORMANCE</small>
-<h3>Motorcycle Jackets</h3>
-<p>Bold motorcycle-inspired styles with premium detailing.</p>
-<a class="card-link" onclick="openProduct('Motorcycle Jackets','c2')">VIEW COLLECTION →</a>
 </div>
 </div>
 
-<div class="card reveal">
-<div class="card-img c3" onclick="openProduct('Biker Jackets','c3')"></div>
-<div class="card-info">
-<small>03 · ICONIC</small>
-<h3>Biker Jackets</h3>
-<p>Classic biker aesthetics for modern collections.</p>
-<a class="card-link" onclick="openProduct('Biker Jackets','c3')">VIEW COLLECTION →</a>
+<!-- PRODUCT 2 -->
+<div class="product">
+<div class="product-img img2"></div>
+<div class="product-info">
+<h3>Motorcycle Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Bold motorcycle-inspired jacket with a premium visual style.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Motorcycle Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Motorcycle Jacket">EMAIL INQUIRY</a>
 </div>
-</div>
-
-<div class="card reveal">
-<div class="card-img c4" onclick="openProduct('Bomber Jackets','c4')"></div>
-<div class="card-info">
-<small>04 · MODERN</small>
-<h3>Bomber Jackets</h3>
-<p>Contemporary silhouettes for seasonal collections.</p>
-<a class="card-link" onclick="openProduct('Bomber Jackets','c4')">VIEW COLLECTION →</a>
 </div>
 </div>
 
-<div class="card reveal">
-<div class="card-img c5" onclick="openProduct('Winter Jackets','c5')"></div>
-<div class="card-info">
-<small>05 · SEASONAL</small>
-<h3>Winter Jackets</h3>
-<p>Practical seasonal designs around buyer requirements.</p>
-<a class="card-link" onclick="openProduct('Winter Jackets','c5')">VIEW COLLECTION →</a>
+<!-- PRODUCT 3 -->
+<div class="product">
+<div class="product-img img3"></div>
+<div class="product-info">
+<h3>Biker Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Timeless biker-inspired design for modern fashion collections.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Biker Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Biker Jacket">EMAIL INQUIRY</a>
 </div>
-</div>
-
-<div class="card reveal">
-<div class="card-img c6" onclick="openProduct('Custom Jackets','c6')"></div>
-<div class="card-info">
-<small>06 · BESPOKE</small>
-<h3>Custom Jackets</h3>
-<p>Develop your own product around your specifications.</p>
-<a class="card-link" onclick="openProduct('Custom Jackets','c6')">START PROJECT →</a>
 </div>
 </div>
 
+<!-- PRODUCT 4 -->
+<div class="product">
+<div class="product-img img4"></div>
+<div class="product-info">
+<h3>Bomber Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Clean modern bomber silhouette suitable for seasonal collections.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Bomber Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Bomber Jacket">EMAIL INQUIRY</a>
 </div>
 </div>
-</section>
-
-<section class="feature-section" id="custom">
-<div class="container feature-content reveal">
-<div class="label">BESPOKE MANUFACTURING</div>
-<h2 class="title">YOUR VISION.<br><span class="gold">OUR CRAFT.</span></h2>
-<p class="sub">
-Build a product around your own requirements. Discuss design,
-materials, colors, sizing, branding, labels and packaging.
-</p>
-
-<div class="features">
-<div class="feature"><span>✦</span>Custom Designs</div>
-<div class="feature"><span>✦</span>Material Options</div>
-<div class="feature"><span>✦</span>Custom Colors</div>
-<div class="feature"><span>✦</span>Custom Sizing</div>
-<div class="feature"><span>✦</span>Private Label</div>
-<div class="feature"><span>✦</span>Custom Packaging</div>
 </div>
 
-<a href="#contact" class="btn gold">START A CUSTOM PROJECT</a>
+<!-- PRODUCT 5 -->
+<div class="product">
+<div class="product-img img5"></div>
+<div class="product-info">
+<h3>Winter Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Seasonal outerwear style designed for practical collections.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Winter Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Winter Jacket">EMAIL INQUIRY</a>
 </div>
-</section>
-
-<section>
-<div class="container">
-
-<div class="label">THE JOURNEY</div>
-<h2 class="title">FROM IDEA<br>TO <span class="gold">EXPORT.</span></h2>
-
-<div class="process">
-<div class="step reveal"><div class="step-num">01</div><h3>INQUIRY</h3><p>Tell us about your product and requirements.</p></div>
-<div class="step reveal"><div class="step-num">02</div><h3>DISCOVERY</h3><p>Discuss design, materials, quantities and branding.</p></div>
-<div class="step reveal"><div class="step-num">03</div><h3>APPROVAL</h3><p>Finalize specifications and sample requirements.</p></div>
-<div class="step reveal"><div class="step-num">04</div><h3>PRODUCTION</h3><p>Manufacturing proceeds after approval.</p></div>
-<div class="step reveal"><div class="step-num">05</div><h3>SHIPMENT</h3><p>Prepare the completed order for delivery.</p></div>
+</div>
 </div>
 
+<!-- PRODUCT 6 -->
+<div class="product">
+<div class="product-img img6"></div>
+<div class="product-info">
+<h3>Custom Jacket</h3>
+<div class="price">$30 USD</div>
+<div class="moq">Wholesale MOQ: Discuss with seller</div>
+<p>Discuss custom designs, colors, branding and specifications.</p>
+<div class="product-buttons">
+<button class="small-btn" onclick="buyCrypto('Custom Jacket')">BUY WITH USDT</button>
+<a class="small-btn" href="mailto:arwjani26@gmail.com?subject=Inquiry - Custom Jacket">EMAIL INQUIRY</a>
 </div>
-</section>
+</div>
+</div>
 
-<section class="global" id="export">
-<div class="container reveal">
-<div class="label">GLOBAL OUTLOOK</div>
-<h2 class="title">MADE IN PAKISTAN.<br><span class="gold">READY FOR GLOBAL BUYERS.</span></h2>
-
-<div class="globe">◎</div>
-
-<p class="sub">
-We work with international businesses looking for jacket manufacturing,
-wholesale supply and custom production. Contact us to discuss your market
-and product requirements.
-</p>
-
-<div class="countries">
-<span>WHOLESALE</span>
-<span>RETAIL</span>
-<span>FASHION BRANDS</span>
-<span>DISTRIBUTORS</span>
-<span>PRIVATE LABEL</span>
 </div>
 </div>
 </section>
 
-<section>
-<div class="container">
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
 
-<div class="label">WHY LEATHER & LOOM</div>
-<h2 class="title">BUILT AROUND<br><span class="gold">YOUR BUSINESS.</span></h2>
+<div class="about-img"></div>
 
-<div class="why-grid">
-<div class="why reveal"><div class="why-num">01</div><h3>Quality Focus</h3><p>Attention to materials, construction and finishing.</p></div>
-<div class="why reveal"><div class="why-num">02</div><h3>Custom Production</h3><p>Discuss products around your specifications.</p></div>
-<div class="why reveal"><div class="why-num">03</div><h3>Wholesale Ready</h3><p>Designed for retailers, distributors and brands.</p></div>
-<div class="why reveal"><div class="why-num">04</div><h3>Private Label</h3><p>Discuss custom branding and labeling requirements.</p></div>
-<div class="why reveal"><div class="why-num">05</div><h3>Export Focused</h3><p>Built around the needs of international buyers.</p></div>
-<div class="why reveal"><div class="why-num">06</div><h3>Professional Service</h3><p>Clear communication from inquiry to production.</p></div>
-</div>
+<div class="about">
+<div class="label">ABOUT LEATHER & LOOM</div>
+<h2 class="section-title">QUALITY.<br><span class="gold">STYLE. VALUE.</span></h2>
 
-</div>
-</section>
-
-<section class="quote" id="contact">
-<div class="container quote-grid">
-
-<div class="quote-left reveal">
-<div class="label">LET'S WORK TOGETHER</div>
-<h2 class="title">BUILD YOUR<br><span class="gold">NEXT COLLECTION.</span></h2>
 <p>
-Share your requirements and start a conversation about your next
-jacket collection, wholesale order or private-label project.
+Leather & Loom focuses on jacket manufacturing and supply for
+international buyers, retailers, wholesalers and fashion businesses.
 </p>
 
-<div class="contact-line"><span>EMAIL</span><b>YOUR EMAIL HERE</b></div>
-<div class="contact-line"><span>WHATSAPP</span><b>YOUR WHATSAPP NUMBER</b></div>
-<div class="contact-line"><span>COMPANY</span><b>Leather & Loom</b></div>
+<p>
+Our collection covers leather, motorcycle, biker, bomber, winter
+and custom jacket styles.
+</p>
+
+<p>
+For custom and wholesale orders, contact us directly to discuss
+your requirements.
+</p>
+
+<a href="#contact" class="btn btn-gold">START AN INQUIRY</a>
 </div>
 
-<form class="form reveal" id="quoteForm">
-<input placeholder="Full Name" required>
-<input placeholder="Company Name">
-<input type="email" placeholder="Business Email" required>
-<input placeholder="WhatsApp">
-<input placeholder="Country">
-<select>
-<option>Product Category</option>
-<option>Leather Jackets</option>
-<option>Motorcycle Jackets</option>
-<option>Biker Jackets</option>
-<option>Bomber Jackets</option>
-<option>Winter Jackets</option>
-<option>Custom Jackets</option>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment" id="payment">
+<div class="container">
+
+<div class="label">PAYMENT OPTIONS</div>
+<h2 class="section-title">SIMPLE & <span class="gold">FLEXIBLE.</span></h2>
+
+<p class="section-text" style="margin:auto">
+Choose your preferred payment/contact method.
+</p>
+
+<div class="payment-grid">
+
+<div class="pay-card">
+<div class="pay-icon">₿</div>
+<h3>USDT TRC20</h3>
+<p>
+Pay using USDT on the TRON network.
+The receiving address is shown after selecting a product.
+</p>
+<br>
+<button class="btn btn-gold" onclick="showCrypto()">VIEW CRYPTO DETAILS</button>
+</div>
+
+<div class="pay-card">
+<div class="pay-icon">💳</div>
+<h3>PayPal</h3>
+<p>
+PayPal checkout can be connected once your personal PayPal
+payment link is added.
+</p>
+<br>
+<a class="btn btn-outline" href="#contact">REQUEST PAYPAL LINK</a>
+</div>
+
+<div class="pay-card">
+<div class="pay-icon">✉</div>
+<h3>Email Inquiry</h3>
+<p>
+Prefer to discuss your order first? Contact Leather & Loom
+directly by email.
+</p>
+<br>
+<a class="btn btn-gold" href="mailto:arwjani26@gmail.com">EMAIL US</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="inquiry" id="contact">
+<div class="container inquiry-grid">
+
+<div class="contact-info">
+<div class="label">BUSINESS INQUIRY</div>
+
+<h2 class="section-title">LET'S TALK<br><span class="gold">BUSINESS.</span></h2>
+
+<p>
+Tell us which jacket you are interested in, how many pieces you
+need and any customization requirements.
+</p>
+
+<div class="contact-box">
+<span>EMAIL</span>
+<strong>arwjani26@gmail.com</strong>
+</div>
+
+<div class="contact-box">
+<span>PRICE</span>
+<strong>$30 USD PER JACKET</strong>
+</div>
+
+<div class="contact-box">
+<span>PAYMENT</span>
+<strong>USDT TRC20 · PAYPAL</strong>
+</div>
+
+<a href="mailto:arwjani26@gmail.com" class="btn btn-gold">OPEN EMAIL</a>
+</div>
+
+<form id="inquiryForm"
+action="https://formsubmit.co/arwjani26@gmail.com"
+method="POST">
+
+<input type="hidden" name="_subject" value="New Leather & Loom Business Inquiry">
+<input type="hidden" name="_captcha" value="false">
+
+<input name="name" placeholder="Full Name" required>
+<input name="company" placeholder="Company Name">
+
+<input name="email" type="email" placeholder="Business Email" required>
+<input name="whatsapp" placeholder="WhatsApp (Optional)">
+
+<input name="country" placeholder="Country">
+
+<select name="product" required>
+<option value="">Select Product</option>
+<option>Classic Leather Jacket</option>
+<option>Motorcycle Jacket</option>
+<option>Biker Jacket</option>
+<option>Bomber Jacket</option>
+<option>Winter Jacket</option>
+<option>Custom Jacket</option>
 </select>
-<input class="full" placeholder="Estimated Quantity">
-<textarea class="full" placeholder="Tell us about your requirements..."></textarea>
-<button class="btn gold full" type="submit">SEND BUSINESS INQUIRY</button>
+
+<input name="quantity" class="full" type="number" min="1" placeholder="Quantity">
+
+<textarea name="message" class="full" placeholder="Tell us about your requirements..." required></textarea>
+
+<button type="submit" class="submit">SEND BUSINESS INQUIRY</button>
+
+<div class="success" id="success">
+Thank you. Your inquiry is being sent to Leather & Loom.
+</div>
+
 </form>
 
 </div>
 </section>
 
-</main>
-
+<!-- FOOTER -->
 <footer>
 <div class="container">
 
 <div class="footer-grid">
-<div class="footer-brand">
-<div class="logo">LEATHER & LOOM</div>
-<p>Premium jacket manufacturing and export for international wholesalers, retailers, distributors and fashion brands.</p>
+
+<div>
+<div class="logo">LEATHER <span>&</span> LOOM</div>
+<p style="margin-top:15px">
+Premium jacket manufacturing and supply for international
+buyers, wholesalers, retailers and fashion brands.
+</p>
 </div>
 
 <div>
 <h4>NAVIGATION</h4>
 <a href="#home">Home</a>
+<a href="#products">Products</a>
 <a href="#about">About</a>
-<a href="#collection">Collection</a>
-<a href="#custom">Custom</a>
+<a href="#payment">Payment</a>
 </div>
 
 <div>
-<h4>BUSINESS</h4>
-<a href="#export">Export</a>
-<a href="#contact">Request a Quote</a>
-<a href="#contact">Contact</a>
+<h4>CONTACT</h4>
+<a href="mailto:arwjani26@gmail.com">Email</a>
+<a href="#contact">Business Inquiry</a>
+<a href="#payment">Crypto Payment</a>
 </div>
 
-<div>
-<h4>COLLECTION</h4>
-<a href="#collection">Leather</a>
-<a href="#collection">Motorcycle</a>
-<a href="#collection">Biker</a>
-<a href="#collection">Custom</a>
-</div>
 </div>
 
-<div class="copy">
-<span>© 2026 Leather & Loom. All Rights Reserved.</span>
-<span>PREMIUM JACKET MANUFACTURING & EXPORT</span>
+<div class="copyright">
+© 2026 Leather & Loom. All Rights Reserved.
 </div>
 
 </div>
 </footer>
 
-<a class="whatsapp" href="#contact" title="Request a Quote">✆</a>
+<!-- WHATSAPP OPTIONAL -->
+<a class="float"
+href="#contact"
+title="WhatsApp / Contact">
+✉
+</a>
 
-<!-- PRODUCT MODAL -->
-<div class="modal" id="modal">
+<!-- CRYPTO MODAL -->
+<div class="modal" id="cryptoModal">
 <div class="modal-box">
-<button class="close" onclick="closeProduct()">×</button>
-<div class="modal-img" id="modalImg"></div>
-<div class="modal-content">
-<div class="label">LEATHER & LOOM COLLECTION</div>
-<h2 id="modalTitle">Product</h2>
+<button class="close" onclick="closeCrypto()">×</button>
+
+<div class="label">CRYPTO PAYMENT</div>
+
+<h2>Pay with USDT</h2>
+
+<div class="modal-price">$30 USD</div>
+
 <p>
-Discuss wholesale, custom manufacturing and private-label
-requirements for this product category.
+Send the payment using <strong>USDT on TRON (TRC20)</strong>.
+Please verify the network and address carefully before sending.
 </p>
-<a href="#contact" class="btn gold" onclick="closeProduct()">REQUEST A QUOTE</a>
+
+<div class="crypto-box">
+
+<div class="crypto-title">NETWORK</div>
+<div>TRON (TRC20)</div>
+
+<div class="crypto-title" style="margin-top:15px">USDT RECEIVING ADDRESS</div>
+
+<div class="wallet" id="wallet">
+TCcjDJsqiwZLKGCugLFqkdX2kyYKrBJNfd
 </div>
+
+<button class="copy-btn" onclick="copyWallet()">COPY ADDRESS</button>
+
+<p style="margin-top:15px;font-size:11px;color:#777">
+After payment, email your transaction/TxID and order details to
+<strong style="color:#ddd">arwjani26@gmail.com</strong>.
+</p>
+
+</div>
+
 </div>
 </div>
 
 <script>
-window.addEventListener("load",function(){
-setTimeout(function(){
-document.getElementById("loader").classList.add("hide");
-},700);
-});
 
-function menu(){
-document.getElementById("navlinks").classList.toggle("open");
+/* MOBILE MENU */
+function toggleMenu(){
+document.getElementById("links").classList.toggle("open");
 }
 
-document.querySelectorAll(".navlinks a").forEach(function(a){
-a.addEventListener("click",function(){
-document.getElementById("navlinks").classList.remove("open");
-});
-});
-
-const modal=document.getElementById("modal");
-const modalImg=document.getElementById("modalImg");
-const modalTitle=document.getElementById("modalTitle");
-
-function openProduct(title,cls){
-modalTitle.textContent=title;
-modalImg.className="modal-img "+cls;
-modal.classList.add("show");
-document.body.style.overflow="hidden";
+/* CRYPTO */
+function showCrypto(){
+document.getElementById("cryptoModal").classList.add("active");
 }
 
-function closeProduct(){
-modal.classList.remove("show");
-document.body.style.overflow="";
+function closeCrypto(){
+document.getElementById("cryptoModal").classList.remove("active");
 }
 
-modal.addEventListener("click",function(e){
-if(e.target===modal)closeProduct();
+function buyCrypto(product){
+showCrypto();
+}
+
+/* COPY WALLET */
+function copyWallet(){
+const wallet="TCcjDJsqiwZLKGCugLFqkdX2kyYKrBJNfd";
+
+navigator.clipboard.writeText(wallet).then(function(){
+alert("USDT TRC20 address copied!");
+}).catch(function(){
+alert(wallet);
+});
+}
+
+/* CLOSE MODAL */
+document.getElementById("cryptoModal").addEventListener("click",function(e){
+if(e.target===this)closeCrypto();
 });
 
+/* ESC */
 document.addEventListener("keydown",function(e){
-if(e.key==="Escape")closeProduct();
+if(e.key==="Escape")closeCrypto();
 });
 
-document.getElementById("quoteForm").addEventListener("submit",function(e){
-e.preventDefault();
-alert("Thank you! Your inquiry has been received. Please connect your email or WhatsApp to receive real customer submissions.");
-this.reset();
+/* FORM */
+document.getElementById("inquiryForm").addEventListener("submit",function(){
+document.getElementById("success").style.display="block";
 });
 
-const observer=new IntersectionObserver(function(entries){
-entries.forEach(function(entry){
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
+/* CLOSE MOBILE MENU */
+document.querySelectorAll(".links a").forEach(function(a){
+a.addEventListener("click",function(){
+document.getElementById("links").classList.remove("open");
 });
-},{threshold:.12});
+});
 
-document.querySelectorAll(".reveal").forEach(function(el){
-observer.observe(el);
-});
 </script>
 
 </body>
